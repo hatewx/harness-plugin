@@ -136,7 +136,7 @@ async function main(): Promise<void> {
     'local-mapping': { type: 'boolean' }, execute: { type: 'boolean' }, help: { type: 'boolean' },
   } })
   if (values.help) {
-    console.log('tsx "$SKILL_DIR/scripts/pinerouter/offboard-user.ts" (--username <姓名或登录名> | --userid <id>) [--local-mapping] [--mapping <csv>] [--execute]')
+    console.log('bun "$SKILL_DIR/scripts/pinerouter/offboard-user.ts" (--username <姓名或登录名> | --userid <id>) [--local-mapping] [--mapping <csv>] [--execute]')
     return
   }
   if (!!values.username === !!values.userid || !(values.username || values.userid)?.trim()) {

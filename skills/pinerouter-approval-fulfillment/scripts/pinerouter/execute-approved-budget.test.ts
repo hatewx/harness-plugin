@@ -4,7 +4,7 @@ import { mkdtemp, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import test from 'node:test'
-import { executeApprovedBudget } from './execute-approved-budget'
+import { executeApprovedBudget } from './execute-approved-budget.ts'
 
 const input = {
   project: '模型评测',

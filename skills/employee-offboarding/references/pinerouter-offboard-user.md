@@ -1,6 +1,6 @@
 # 员工离职 Key 清理
 
-脚本：`scripts/pinerouter/offboard-user.ts`，TypeScript，使用 Node.js 内置模块；通过 tsx 运行。
+脚本：`scripts/pinerouter/offboard-user.ts`，TypeScript，使用 Node.js 内置模块；通过 bun 运行。
 流程图：`references/pinerouter-offboard-user.drawio`，可用 draw.io 打开编辑。
 
 ## 已核对的实现
@@ -26,19 +26,19 @@
 默认只读预览：
 
 ```sh
-tsx "$SKILL_DIR/scripts/pinerouter/offboard-user.ts" --username '员工姓名或登录名'
+bun "$SKILL_DIR/scripts/pinerouter/offboard-user.ts" --username '员工姓名或登录名'
 ```
 
 核对目标 userid 后执行：
 
 ```sh
-tsx "$SKILL_DIR/scripts/pinerouter/offboard-user.ts" --userid '已核对的userid' --execute
+bun "$SKILL_DIR/scripts/pinerouter/offboard-user.ts" --userid '已核对的userid' --execute
 ```
 
 员工已从 soulforge 删除时，用历史映射预览：
 
 ```sh
-tsx "$SKILL_DIR/scripts/pinerouter/offboard-user.ts" --username '员工姓名' --local-mapping
+bun "$SKILL_DIR/scripts/pinerouter/offboard-user.ts" --username '员工姓名' --local-mapping
 ```
 
 本地映射默认是 `~/Work/noesis/02-工作/pf/local.uuid-mapping.csv`，可用 `--mapping <文件路径>` 替换。不会在在线接口失败后自动切换到本地映射。同名多个 UUID 或无匹配时失败，需要人工核对后指定 `--userid`；账号重建导致多个历史 UUID 时，分别清理每个 UUID。
@@ -52,7 +52,7 @@ tsx "$SKILL_DIR/scripts/pinerouter/offboard-user.ts" --username '员工姓名' -
 验证：
 
 ```sh
-tsx --test "$SKILL_DIR/scripts/pinerouter/offboard-user.test.ts"
+bun test "$SKILL_DIR/scripts/pinerouter/offboard-user.test.ts"
 ```
 
 自动测试使用模拟接口。实际执行需显式传入 --execute。当前会话未提供 drawio MCP，流程图以兼容 draw.io 的 XML 文件交付。

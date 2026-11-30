@@ -48,11 +48,11 @@ Project 接口源码来自 LiteLLM commit `30d9cf356eefd2c05e7bebc274af8477d01a4
 
 ## 独立运行与验证
 
-需要 Node.js 及 tsx；脚本只导入 Node.js 内置模块，无调用方代码依赖。将 `SKILL_DIR` 设为当前加载技能的实际绝对目录，输入文件使用操作者准备的路径：
+需要 bun；脚本只导入 Node.js 内置模块，无调用方代码依赖。将 `SKILL_DIR` 设为当前加载技能的实际绝对目录，输入文件使用操作者准备的路径：
 
 ```bash
-tsx "$SKILL_DIR/scripts/pinerouter/execute-approved-budget.ts" --approval-id '<实际实例ID>' --input "$SKILL_DIR/scripts/pinerouter/approved-budget.example.json"
-tsx --test "$SKILL_DIR/scripts/pinerouter/execute-approved-budget.test.ts"
+bun "$SKILL_DIR/scripts/pinerouter/execute-approved-budget.ts" --approval-id '<实际实例ID>' --input "$SKILL_DIR/scripts/pinerouter/approved-budget.example.json"
+bun test "$SKILL_DIR/scripts/pinerouter/execute-approved-budget.test.ts"
 ```
 
 示例含占位值，仅演示无外部写入的本地输入预览。实际输入复制到技能目录以外的工作目录后填写，不覆盖随技能分发的示例。预览不需要凭据；原始执行模式需要 `PINE_ROUTER_BASE_URL`、`PINE_ROUTER_ADMIN_KEY`、`SS_CLAW_APP_ID`、`SS_CLAW_APP_SECRET`，以及可选审计标识 `PINE_ROUTER_OPERATOR`，从操作者环境注入，禁止随技能分发实际值。

@@ -65,7 +65,7 @@ function parseArgs(args: string[]): CliOptions {
   const approvalId = option('--approval-id')
   const inputPath = option('--input')
   if (!approvalId || !inputPath) {
-    throw new Error('Usage: tsx execute-approved-budget.ts --approval-id <id> --input <json> [--execute]')
+    throw new Error('Usage: bun execute-approved-budget.ts --approval-id <id> --input <json> [--execute]')
   }
   return { approvalId, inputPath, execute: args.includes('--execute') }
 }

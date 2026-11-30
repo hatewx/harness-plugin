@@ -140,7 +140,7 @@ async function main(): Promise<void> {
     username: { type: 'string' }, execute: { type: 'boolean' }, help: { type: 'boolean' },
   } })
   if (values.help) {
-    console.log('tsx "$SKILL_DIR/scripts/offboarding/cursor.ts" --username <飞书姓名> [--execute]')
+    console.log('bun "$SKILL_DIR/scripts/offboarding/cursor.ts" --username <飞书姓名> [--execute]')
     return
   }
   if (!values.username?.trim()) throw new Error('请指定非空 --username')

@@ -12,18 +12,18 @@ description: "按用户明确指定的员工，核对并清理 PineRouter 与 Cu
 将 `SKILL_DIR` 设为当前加载的技能目录绝对路径，在调用方配置目录（当前为 `~/Work/pf/code/pinerouter`）运行：
 
 ```bash
-tsx "$SKILL_DIR/scripts/offboarding/offboard-user.ts" --username '员工姓名'
-tsx "$SKILL_DIR/scripts/offboarding/offboard-user.ts" --username '员工姓名' --execute
+bun "$SKILL_DIR/scripts/offboarding/offboard-user.ts" --username '员工姓名'
+bun "$SKILL_DIR/scripts/offboarding/offboard-user.ts" --username '员工姓名' --execute
 ```
 
 第一条只读预览。只有用户明确要求执行具体员工的离职清理时，才运行带 `--execute` 的命令。
 
-- Cursor 单项：`tsx "$SKILL_DIR/scripts/offboarding/cursor.ts" --username '员工姓名'`；执行时追加 `--execute`。
-- PineRouter 单项：`tsx "$SKILL_DIR/scripts/pinerouter/offboard-user.ts" --userid '已核对的userid'`；执行时追加 `--execute`。
-- 模拟测试：`tsx --test "$SKILL_DIR/scripts/offboarding/offboard-user.test.ts" "$SKILL_DIR/scripts/pinerouter/offboard-user.test.ts"`。
+- Cursor 单项：`bun "$SKILL_DIR/scripts/offboarding/cursor.ts" --username '员工姓名'`；执行时追加 `--execute`。
+- PineRouter 单项：`bun "$SKILL_DIR/scripts/pinerouter/offboard-user.ts" --userid '已核对的userid'`；执行时追加 `--execute`。
+- 模拟测试：`bun test "$SKILL_DIR/scripts/offboarding/offboard-user.test.ts" "$SKILL_DIR/scripts/pinerouter/offboard-user.test.ts"`。
 - 原调用方仍可运行 `pnpm offboard`、`pnpm offboard:cursor` 和 `pnpm test:offboarding`，其命令指向本技能目录中的实现。
 
-需要 Node.js、tsx 和已授权 user 身份的 lark-cli。总入口与 Cursor 入口从当前工作目录的 `.env.local` 读取配置，文件中的配置覆盖进程环境中的同名变量。PineRouter 单项需事先加载环境变量。凭据保留在调用方本地配置中，不迁入技能、文档、日志或提交；总流程所需的操作者字段是 `PINE_ROUTER_OPERATOR`。
+需要 bun（内置 TypeScript 运行时，无需 Node.js 与 tsx）和已授权 user 身份的 lark-cli。总入口与 Cursor 入口从当前工作目录的 `.env.local` 读取配置，文件中的配置覆盖进程环境中的同名变量。PineRouter 单项需事先加载环境变量。凭据保留在调用方本地配置中，不迁入技能、文档、日志或提交；总流程所需的操作者字段是 `PINE_ROUTER_OPERATOR`。
 
 按处理范围阅读参考资料：
 

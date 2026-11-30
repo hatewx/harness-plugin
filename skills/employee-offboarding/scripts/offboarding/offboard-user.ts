@@ -94,7 +94,7 @@ async function main(): Promise<void> {
     help: { type: 'boolean' },
   } })
   if (values.help) {
-    console.log('tsx "$SKILL_DIR/scripts/offboarding/offboard-user.ts" --username <飞书姓名> [--userid <已核对的id>] [--local-mapping] [--mapping <csv>] [--execute]')
+    console.log('bun "$SKILL_DIR/scripts/offboarding/offboard-user.ts" --username <飞书姓名> [--userid <已核对的id>] [--local-mapping] [--mapping <csv>] [--execute]')
     return
   }
   if (!values.username?.trim() || (values.userid !== undefined && !values.userid.trim())) throw new Error('请指定非空 --username；--userid 不能留空')

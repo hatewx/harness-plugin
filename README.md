@@ -12,6 +12,7 @@ Omni-based plugin collection for reusable agent capabilities across harnesses.
 - `engineering-atlas` — 为任意项目选择架构与机制图型，复用个人博客／PineField 视觉语法，提供可编辑 SVG 和论文白底／灰度适配。
 
 - `pinerouter-approval-fulfillment` — 按已通过的飞书预算审批登记记录、复用或创建 PineRouter 项目并生成 Key，完整预演并确认后执行。
+- `pinerouter-budget-application` — 准备 PineRouter Token 预算和 Key 申请：查重相似项目、按模型目录估算成本，确认后提交飞书审批。
 - `patent-disclosure-cn` — Evidence-traceable Chinese invention and utility-model disclosure drafting for inventor–AI–patent-agent collaboration.
 - `employee-offboarding` — Verify and clean up employee access in PineRouter and Cursor, with identity checks and safe handling of missing accounts.
 - `write-rd-monthly-report` — Evidence-based R&D operating monthly reports organized by technical tracks and product mappings.
