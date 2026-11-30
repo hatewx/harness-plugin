@@ -1,0 +1,5 @@
+[2026-11-30T05:26:35.185Z] check-english-raw-input {"raw":"{\"prompt\":\"How you are?\"}\n","cwd":"/Users/EM/Work/noesis","logFile":"/Users/EM/Work/code/harness-plugin/packages/plugin-english-improver/check-english.log"}
+[2026-11-30T05:26:35.187Z] check-english-content {"content":"How you are?"}
+[2026-11-30T05:26:35.674Z] skillContent loaded successfully
+[2026-11-30T05:26:38.308Z] check-english-suggestion {"suggestion":"<think>The user is asking \"How you are?\" which is a grammatically incorrect question. The correct form should be \"How are you?\" - this is a missing auxiliary verb error where \"are\" should come before the subject \"you\" in a question.\n\nI need to output a JSON object with the correct format.\n</think>\n\n\n{\"original\":\"How you are?\",\"corrected_versions\":[\"How are you?\"],\"explanation\":\"Missing auxiliary verb 'are'. In English questions, the verb comes before the subject. 'How are you?' is the standard greeting form.\"}"}
+[2026-11-30T05:26:38.308Z] check-english-done {"duration":3120}

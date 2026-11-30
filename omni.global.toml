@@ -1,0 +1,111 @@
+# 本机全局 Skills / 插件声明；来源为全局技能锁、实际目录与两端插件配置。
+# 使用支持 [install].scope 的 Omni，在本仓库根目录运行：
+#   omni install --config omni.global.toml
+# 本机 PATH 上的 Omni 0.2.3 会将清单安装固定为 project，追加 --global 也无效。
+# 如需使用已修正 scope 的本地 Omni 源码，先构建，再从本仓库根目录运行：
+#   bun run --cwd ../omni/packages/omni-core build
+#   node ../omni/packages/omni-core/dist/index.js install --config omni.global.toml
+# 该文件只声明期望内容；创建它不会执行安装或迁移。
+# harness 为本机 Claude / Codex 的并集；执行安装会将可管理项统一到两端。
+# 项目级 .agents/skills、插件自带的子 Skill 和系统内置 Skill 不重复列入 [skills]。
+
+[project]
+name = "harness-global"
+
+[install]
+harness = ["claude", "codex"]
+scope = "user"
+# mode 仅控制插件；保留现有 Omni 插件的 native 模式。
+# 独立 [skills] 始终由 Skills CLI direct 安装，不经过插件包装。
+# 当前 Omni 不支持独立的 skills.mode 字段；不添加会被忽略的伪配置。
+mode = "native"
+
+[plugins]
+"@in404/plugin-english-improver" = "file:./packages/plugin-english-improver"
+"@in404/plugin-noesis" = "file:./packages/plugin-noesis"
+"@pinefield/plugin-omni" = "0.2.1"
+"@pinefield/plugin-spec-compilation" = "0.6.2"
+"@pinefield/plugin-lark-workbench" = "0.1.4"
+
+[skills]
+# 本仓库自产且当前已全局安装的 Skill。
+"engineering-atlas" = "."
+"personal-health-record" = "."
+"pf-writing" = "."
+"rd-best-practice" = "."
+
+# 有原始安装锁或现有来源声明的第三方 Skill；未推造版本或 commit。
+"diagram-design" = "cathrynlavery/diagram-design"
+"find-skills" = "https://github.com/vercel-labs/skills.git"
+"firecrawl" = "https://github.com/firecrawl/skills.git"
+"firecrawl-agent" = "https://github.com/firecrawl/skills.git"
+"firecrawl-company-directories" = "https://github.com/firecrawl/skills.git"
+"firecrawl-competitive-intel" = "https://github.com/firecrawl/skills.git"
+"firecrawl-crawl" = "https://github.com/firecrawl/skills.git"
+"firecrawl-dashboard-reporting" = "https://github.com/firecrawl/skills.git"
+"firecrawl-deep-research" = "https://github.com/firecrawl/skills.git"
+"firecrawl-demo-walkthrough" = "https://github.com/firecrawl/skills.git"
+"firecrawl-developer-index" = "https://github.com/firecrawl/skills.git"
+"firecrawl-download" = "https://github.com/firecrawl/skills.git"
+"firecrawl-interact" = "https://github.com/firecrawl/skills.git"
+"firecrawl-knowledge-base" = "https://github.com/firecrawl/skills.git"
+"firecrawl-knowledge-ingest" = "https://github.com/firecrawl/skills.git"
+"firecrawl-lead-gen" = "https://github.com/firecrawl/skills.git"
+"firecrawl-lead-research" = "https://github.com/firecrawl/skills.git"
+"firecrawl-map" = "https://github.com/firecrawl/skills.git"
+"firecrawl-market-research" = "https://github.com/firecrawl/skills.git"
+"firecrawl-monitor" = "https://github.com/firecrawl/skills.git"
+"firecrawl-parse" = "https://github.com/firecrawl/skills.git"
+"firecrawl-qa" = "https://github.com/firecrawl/skills.git"
+"firecrawl-research-index" = "https://github.com/firecrawl/skills.git"
+"firecrawl-research-papers" = "https://github.com/firecrawl/skills.git"
+"firecrawl-scrape" = "https://github.com/firecrawl/skills.git"
+"firecrawl-search" = "https://github.com/firecrawl/skills.git"
+"firecrawl-seo-audit" = "https://github.com/firecrawl/skills.git"
+"firecrawl-shop" = "https://github.com/firecrawl/skills.git"
+"firecrawl-website-design-clone" = "https://github.com/firecrawl/skills.git"
+"firecrawl-workflows" = "https://github.com/firecrawl/skills.git"
+"github" = "https://github.com/kostja94/marketing-skills.git"
+"lark-approval" = "https://open.feishu.cn/.well-known/skills/lark-approval/SKILL.md"
+"lark-apps" = "https://open.feishu.cn/.well-known/skills/lark-apps/SKILL.md"
+"lark-attendance" = "https://open.feishu.cn/.well-known/skills/lark-attendance/SKILL.md"
+"lark-base" = "https://open.feishu.cn/.well-known/skills/lark-base/SKILL.md"
+"lark-calendar" = "https://open.feishu.cn/.well-known/skills/lark-calendar/SKILL.md"
+"lark-contact" = "https://open.feishu.cn/.well-known/skills/lark-contact/SKILL.md"
+"lark-doc" = "https://open.feishu.cn/.well-known/skills/lark-doc/SKILL.md"
+"lark-drive" = "https://open.feishu.cn/.well-known/skills/lark-drive/SKILL.md"
+"lark-event" = "https://open.feishu.cn/.well-known/skills/lark-event/SKILL.md"
+"lark-im" = "https://open.feishu.cn/.well-known/skills/lark-im/SKILL.md"
+"lark-mail" = "https://open.feishu.cn/.well-known/skills/lark-mail/SKILL.md"
+"lark-markdown" = "https://open.feishu.cn/.well-known/skills/lark-markdown/SKILL.md"
+"lark-minutes" = "https://open.feishu.cn/.well-known/skills/lark-minutes/SKILL.md"
+"lark-note" = "https://open.feishu.cn/.well-known/skills/lark-note/SKILL.md"
+"lark-okr" = "https://open.feishu.cn/.well-known/skills/lark-okr/SKILL.md"
+"lark-openapi-explorer" = "https://open.feishu.cn/.well-known/skills/lark-openapi-explorer/SKILL.md"
+"lark-shared" = "https://open.feishu.cn/.well-known/skills/lark-shared/SKILL.md"
+"lark-sheets" = "https://open.feishu.cn/.well-known/skills/lark-sheets/SKILL.md"
+"lark-skill-maker" = "https://open.feishu.cn/.well-known/skills/lark-skill-maker/SKILL.md"
+"lark-slides" = "https://open.feishu.cn/.well-known/skills/lark-slides/SKILL.md"
+"lark-task" = "https://open.feishu.cn/.well-known/skills/lark-task/SKILL.md"
+"lark-vc" = "https://open.feishu.cn/.well-known/skills/lark-vc/SKILL.md"
+"lark-vc-agent" = "https://open.feishu.cn/.well-known/skills/lark-vc-agent/SKILL.md"
+"lark-whiteboard" = "https://open.feishu.cn/.well-known/skills/lark-whiteboard/SKILL.md"
+"lark-wiki" = "https://open.feishu.cn/.well-known/skills/lark-wiki/SKILL.md"
+"lark-workflow-meeting-summary" = "https://open.feishu.cn/.well-known/skills/lark-workflow-meeting-summary/SKILL.md"
+"lark-workflow-standup-report" = "https://open.feishu.cn/.well-known/skills/lark-workflow-standup-report/SKILL.md"
+"open-source-prep" = "https://github.com/iamzhihuix/happy-claude-skills.git"
+
+# 已安装，但无法从现存原生投影核实原始 Omni 包身份：
+# native-codex "pinerouter-budget@pinefield" version="0.1.0" enabled=true
+
+
+# 以上快照保留禁用项状态；Omni 当前不支持在同一依赖表按插件指定 harness 或 enabled。
+# 不把原生市场标识写成 npm 包，以免安装错误软件。
+
+# 应用远程插件安装回执（回执不代表当前启用状态）：
+# remote-install "gmail" id="plugin_connector_1p_95d39881713c8191931482a62d6edff9"
+# remote-install "google-calendar" id="plugin_connector_1p_f8509de903288191b14a160c6c5d20b0"
+# remote-install "openai-templates" id="plugin_connector_1p_2330815c823c8191941e5dc465bb899f"
+# remote-install "plugin-management" id="plugin_connector_1p_b3438d6beb9081918fba3625bc988128"
+# remote-install "sites" id="plugin_connector_1p_689987207de08191979cf68eca2941c6"
+# remote-install "work-pets" id="plugin_connector_1p_bccf6c8660c08191ae4470d9ae4877fa"

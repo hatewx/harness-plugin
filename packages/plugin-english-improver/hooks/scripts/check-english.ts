@@ -11,6 +11,8 @@
  */
 
 import { readFileSync, appendFileSync, existsSync, writeFileSync } from "fs"
+import { execSync } from "child_process"
+import { homedir } from "os"
 import { fileURLToPath } from "url"
 import { join } from "path"
 import { detectHarness, formatHookOutput, isMainlyEnglish } from "./prompt-policy.mjs"
@@ -51,19 +53,37 @@ export const getSkillPrompt = (): string => {
   }
 }
 
+/** Fallback: when Claude Code is GUI-launched (no shell rc ran), re-source user shell rc in a subshell. */
+const loadAuthFromShellRc = (): string | undefined => {
+  const rcPath = join(homedir(), ".bash_profile")
+  if (!existsSync(rcPath)) return
+  try {
+    const token = execSync(
+      `/bin/zsh -c 'source ${JSON.stringify(rcPath)} >/dev/null 2>&1; printf %s "$MINI_AUTH_TOKEN"'`,
+      { timeout: 5000, shell: "/bin/sh" },
+    )
+      .toString()
+      .trim()
+    return token || undefined
+  } catch {
+    return
+  }
+}
+
 // 异步调用 API 检查英文（不阻塞主流程）
 export async function checkEnglish(content: string): Promise<string | undefined> {
   const startTime = Date.now()
-  const apiKey = process.env.MINI_AUTH_TOKEN
+  const apiKey = process.env.MINI_AUTH_TOKEN ?? loadAuthFromShellRc()
+  // MiniMax API endpoint (hardcoded, compatible with OpenAI format)
+  const baseUrl = "https://api.minimaxi.com/v1/chat/completions"
+  const model = "MiniMax-M2.7-highspeed"
 
   if (!apiKey) {
     log("skip_no_env")
     return
   }
 
-  // MiniMax API endpoint (hardcoded, compatible with OpenAI format)
-  const baseUrl = "https://api.minimaxi.com/v1/chat/completions"
-  const model = "MiniMax-M2.7-highspeed"
+
 
   try {
     const response = await fetch(baseUrl, {

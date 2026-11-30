@@ -4,12 +4,15 @@
 
 | 资料 | 入口 | 用途 |
 |-|-|-|
-| 管理者修订后的 2026 年 8 月月报 | https://pinefield.feishu.cn/docx/Kummd9akvoQXlhxRf2hc106Nnjf | 当前写作风格与内容取舍基准；始终读取最新版本 |
-| 空间技术体系 | https://pinefield.feishu.cn/wiki/VjnBwRCIqiAJTlk7dfhcjjNJn4f | 获取最新技术线定义、调研页和负责人 |
+| 2026 年 10 月月报 | https://pinefield.feishu.cn/docx/MmoLdgX4NoYtNkxhHIZcGQz2nRd | 当前首选格式基准；主体表格 token `KbXisU6lChaw14thtqkcHoA4ngc`，sheet `mlo02D` |
+| 2026 年 9 月月报 | https://pinefield.feishu.cn/docx/FV5vdVz2CoC4FCx5y26cVdLcnPD | 六模块布局与补充说明参考；主体表格 token `CHnOsRvVsheXaItamkgcgxSonbh`，sheet `HWHyUT` |
+| 空间技术体系 | https://pinefield.feishu.cn/wiki/AW1Fw9UNDigsp3kTuhhc7zfhnch | 获取最新技术线定义、调研页和负责人 |
 | 公司产品体系 | https://pinefield.feishu.cn/docx/KugldGx9doZ1f3xwcQ9c6y3BnxB | 核对 PFT、SPU、MSPU 和技术组件映射 |
 | 年度团队周报 `2026 Tracks` | https://pinefield.feishu.cn/docx/Jmu1djKe2o7OMZxVBBnciPK3nXf | 获取负责人汇总的周进展与下周计划 |
 
 链接只是入口，不代表内容永远不变。每次撰写都读取最新版本。
+
+格式参考必须读取嵌入电子表格的值、富文本样式、合并与列宽；Docx 正文只展示补充材料，不能代表主体格式。往月表格只读，写入必须使用新副本。
 
 ## 动态资料发现
 
