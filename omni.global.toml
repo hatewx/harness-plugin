@@ -94,11 +94,6 @@ mode = "native"
 "lark-workflow-meeting-summary" = "https://open.feishu.cn/.well-known/skills/lark-workflow-meeting-summary/SKILL.md"
 "lark-workflow-standup-report" = "https://open.feishu.cn/.well-known/skills/lark-workflow-standup-report/SKILL.md"
 "open-source-prep" = "https://github.com/iamzhihuix/happy-claude-skills.git"
-
-# 已安装，但无法从现存原生投影核实原始 Omni 包身份：
-# native-codex "pinerouter-budget@pinefield" version="0.1.0" enabled=true
-
-
 # 以上快照保留禁用项状态；Omni 当前不支持在同一依赖表按插件指定 harness 或 enabled。
 # 不把原生市场标识写成 npm 包，以免安装错误软件。
 
