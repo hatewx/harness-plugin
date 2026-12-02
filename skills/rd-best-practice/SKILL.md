@@ -1,5 +1,5 @@
 ---
-name: rd-best-practice
+name: pf-rd-best-practice
 description: 为一次 Git commit 或 MR 整理可核验的 AI Coding 研发过程记录，按时间线汇集规格、设计、验证、可视化资料、视频和会话 JSONL，并生成飞书文档与投稿邮件。适用于 Best Practice@2026 或同类研发实践投稿。
 ---
 

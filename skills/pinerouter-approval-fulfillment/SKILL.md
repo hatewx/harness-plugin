@@ -1,13 +1,11 @@
 ---
-name: pinerouter-approval-fulfillment
+name: pf-pinerouter-approval-fulfillment
 description: 根据已通过的飞书 Token 预算和 Key 审批登记记录、复用或创建 PineRouter 项目并生成 Key。收到审批链接并要求审批后执行时使用；先 dry-run，用户确认后写入。
 ---
 
 # Token预算审批处理
 
-输入：飞书审批链接。输出：申请表记录、项目和对应环境的 Key。
-默认网关：`https://test.sheepwall.com/fe-llm-gateway/`。
-字段、随附脚本用法和已知限制见 [operations.md](references/operations.md)；凭据从运行环境读取。
+输入：飞书审批链接。输出：申请表记录、项目和对应环境的 Key。默认网关：`https://test.sheepwall.com/fe-llm-gateway/`。字段、随附脚本用法和已知限制见 [operations.md](references/operations.md)；凭据从运行环境读取。
 
 ## 1. 读取审批
 
@@ -30,13 +28,13 @@ lark-cli approval instances get --params '{"instance_code":"<实例ID>","locale"
 
 只读查询后展示具体计划，不调用写接口：
 
-| 对象 | 展示内容 |
-| --- | --- |
-| 审批 | 链接、实例 ID、状态 |
-| 项目 | 目标网关、Team、Project ID，复用或新建及依据 |
-| 记录 | 父/子记录新增或补齐，各字段当前值与拟写值 |
-| 预算 | RMB、美元额度与换算、周期、起止日期、超限策略 |
-| Key | 环境、alias、项目、模型、有效期、TPM/RPM、交付方式 |
+| 对象 | 展示内容                                           |
+| ---- | -------------------------------------------------- |
+| 审批 | 链接、实例 ID、状态                                |
+| 项目 | 目标网关、Team、Project ID，复用或新建及依据       |
+| 记录 | 父/子记录新增或补齐，各字段当前值与拟写值          |
+| 预算 | RMB、美元额度与换算、周期、起止日期、超限策略      |
+| Key  | 环境、alias、项目、模型、有效期、TPM/RPM、交付方式 |
 
 列出未解决项和实现限制。用户确认整份计划后才能写入；范围或关键参数变化时重新确认。
 

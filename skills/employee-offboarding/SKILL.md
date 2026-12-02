@@ -1,6 +1,6 @@
 ---
-name: employee-offboarding
-description: "按用户明确指定的员工，核对并清理 PineRouter 与 Cursor 访问权限；适用于员工离职或账号回收。"
+name: pf-employee-offboarding
+description: '按用户明确指定的员工，核对并清理 PineRouter 与 Cursor 访问权限；适用于员工离职或账号回收。'
 ---
 
 # 员工离职权限处理
