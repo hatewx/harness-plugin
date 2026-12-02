@@ -11,7 +11,7 @@
     "engineering-atlas": {
       "source": ".",
       "sourceType": "local",
-      "computedHash": "f66a48e7edeb5bdfa5ff0452f33ec41ba2014616a5201a1b3a00ed662ade073c"
+      "computedHash": "0a92520c8d6cfb1da24efdb225cf48e90ae631642cbd0f17ea19d93688692758"
     },
     "find-skills": {
       "source": "vercel-labs/skills",
@@ -226,7 +226,7 @@
     "personal-health-record": {
       "source": ".",
       "sourceType": "local",
-      "computedHash": "217c816c5ff7f99b064123ed5d4bdb5e89895ec73a314ad7c7a7d828453089ef"
+      "computedHash": "a01f7f66b1d21784fdd363d8429a62b5a7afd12312348699416b77e608a65406"
     },
     "pf-writing": {
       "source": ".",

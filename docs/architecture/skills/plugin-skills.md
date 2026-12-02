@@ -1,0 +1,51 @@
+---
+doc_type: "architecture"
+id: "ARCH-HARNESSPLUGIN-skills-plugin-skills"
+title: "插件自带 Skill 与独立 Skill"
+project: "HARNESSPLUGIN"
+architecture_path: "skills/plugin-skills"
+parent: "ARCH-HARNESSPLUGIN-skills"
+page_kind: "topic"
+status: "draft"
+created: "2026-11-30"
+updated: "2026-11-30"
+associated_specs: []
+---
+
+# 插件自带 Skill 与独立 Skill
+
+> 同一个仓库里，Skill 走两条分发通道；本页对比两者并记录现状交叠。
+
+## 当前状态
+
+| 维度 | 插件自带 Skill | 独立 Skill |
+| --- | --- | --- |
+| 位置 | `packages/<plugin>/skills/<skill>/` | 根 `skills/<skill>/` |
+| 安装方式 | 随插件经 Omni native 安装，作为插件树一部分复制 | Skills CLI direct 安装（`omni.global.toml#skills` 声明） |
+| 版本语义 | 跟随 `package.json#version`（当前 0.1.0，未发布） | `skills-lock.json` v2 锁 commit + computedHash |
+| 升级路径 | 重跑 Omni 安装（`--force`） | Skills CLI 按 source 重新解析并刷新锁 |
+| 运行副本 | `~/.claude/plugins/marketplaces/<m>/plugins/<p>/skills/` | 用户级 skills 目录 |
+
+**现状交叠**：`plugin-english-improver/skills/english-improver` 与 `plugin-noesis/skills/*` 走插件通道；根 `skills/` 8 个走独立通道，两者当前无同名冲突。但 english-improver 的插件 Skill 同时承担**运行时资产**角色——hook 的 `getSkillPrompt` 从安装副本里读它作 system prompt（见 [english-improver 插件](../packages/english-improver.md)），它不只是给用户调用的 skill 文档。
+
+`plugin-monthly-report/skills/write-rd-monthly-report`（空）与根 `skills/write-rd-monthly-report`（实内容）同名，是历史迁移残留：该能力已迁往独立通道，空包壳未删。
+
+## 边界与上下文
+
+本页只讨论分发结构；Skill 内容本身的设计不属于 Architecture 范围。
+
+## 设计地图
+
+本页为叶子专题页，无子级。
+
+## 横切关注点
+
+- english-improver 的 SKILL.md 是"双消费方"文件（hook system prompt + skill 调用），移出插件包会破坏 `getSkillPrompt` 的相对路径读取——这是讨论"插件不装 skills"时必须一并处理的结构约束。
+
+## 关联规格
+
+当前无已登记的规格单元；`associated_specs` 为空。
+
+## 演进与风险
+
+- 是否把插件 `skills/` 从打包与安装中移除（改纯独立通道）尚无决定；该变更会影响：Omni 复制范围（属 omni-core 仓库的 `writeClaudePluginTree`）、english-improver hook 的 SKILL.md 读取路径、`package.json#files` 声明。待 ADR。
