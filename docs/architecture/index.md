@@ -62,7 +62,7 @@ associated_specs: []
 
 ## 演进与风险
 
-- **`skills/` 打包边界待决策**：两个插件包的 `package.json#files` 均包含 `"skills/"`，插件 Skill 与独立 Skill 通道存在交叠；是否从打包/安装中移除插件自带 skills 尚未有 ADR（正在讨论，见 [插件自带 Skill 与独立 Skill](skills/plugin-skills.md)）。
+- **安装产物的文档边界是隐式的**：`docs/` 与 `.spec/` 目前不会进入任何安装渠道（npm `files` 白名单、Omni 目录约定、Skills CLI 单目录复制三套机制均不含它们，2026-12-04 实测），但该保证没有规格或检查守护；未来往 `files` 加目录或挪动 `.spec` 位置都不会报警。是否立契约见 [插件自带 Skill 与独立 Skill](skills/plugin-skills.md)。
 - **`commands/` 未被 Omni 打包**：Omni 的 `writeClaudePluginTree` 只复制 skills/agents/hooks/scripts/assets，`commands/` 目录不进入安装产物（marketplace 副本实测无该目录）。slash command `en-improver` 仅存在于源仓库，未随安装分发——这是现状，不是已确认的设计。
 - **`src/utils.ts` 为遗留代码**：与 `hooks/scripts/check-english.ts` 内的 `shouldImprove`/`getSkillPrompt` 重复，且路径基准不同（`../skills` vs `../../skills`）；当前无人引用它（`check-english.ts` 只 `import` prompt-policy.mjs）。
 - **空包 `plugin-monthly-report`**：未跟踪、未声明，属于待清理或待补全的遗留。

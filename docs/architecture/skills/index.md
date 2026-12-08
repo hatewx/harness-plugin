@@ -22,13 +22,15 @@ associated_specs: []
 
 employee-offboarding、engineering-atlas、patent-disclosure-cn、personal-health-record、pf-writing、pinerouter-approval-fulfillment、rd-best-practice、write-rd-monthly-report。
 
-其中 4 个在 `omni.global.toml#skills` 里以 `"."` 本地源声明并已全局安装：engineering-atlas、personal-health-record、pf-writing、rd-best-practice。其余 4 个（employee-offboarding、patent-disclosure-cn、pinerouter-approval-fulfillment、write-rd-monthly-report）在仓库里维护但当前不在全局安装清单中。
+其中 4 个在 `omni.global.toml#skills` 里以 `"."` 本地源声明并已全局安装：engineering-atlas、personal-health-record、pf-writing、rd-best-practice（2026-12-02 起安装名带 `pf-` 前缀，见 `7fe6f15 feat: rename skills`）。其余 4 个（employee-offboarding、patent-disclosure-cn、pinerouter-approval-fulfillment、write-rd-monthly-report）在仓库里维护但当前不在全局安装清单中。
+
+安装形态（实测）：Skills CLI 把 skill 目录复制到 `~/.agents/skills/<name>/`（Codex 端为实体目录）；Claude 端在 `~/.claude/skills/<name>` 建相对符号链接指回 `~/.agents/skills/`。复制范围仅限 `skills/<name>/` 目录本身。
 
 `skills-lock.json` v2 记录每个已安装 Skill 的 source（github/local/URL）、commit、`skillPath`、`computedHash`；本地源（`"."`）条目也有 hash，用于漂移检测。用户侧对该文件有未提交的手工调整（哈希随 Skill 内容变化刷新）。
 
 ## 边界与上下文
 
-独立 Skill 与插件包内 Skill 的分发差异见 [插件自带 Skill 与独立 Skill](plugin-skills.md)。`.agents/skills/engineering-atlas/` 是 Codex 侧安装残留（仅 `.DS_Store`），非源内容。
+独立 Skill 与插件包内 Skill 的分发差异见 [插件自带 Skill 与独立 Skill](plugin-skills.md)。仓库内 `.agents/skills/`（含 `.DS_Store` 残留）不是源内容，也不是安装目标——安装目标是用户主目录的 `~/.agents/skills/`，与仓库内同名目录无路径关系。
 
 ## 设计地图
 

@@ -26,6 +26,7 @@ mode = "native"
 "@pinefield/plugin-omni" = "0.2.1"
 "@pinefield/plugin-spec-compilation" = "0.6.2"
 "@pinefield/plugin-lark-workbench" = "0.1.4"
+"@pinefield/plugin-grafana-loki" = "1.0.1"
 
 [skills]
 # 本仓库自产且当前已全局安装的 Skill。

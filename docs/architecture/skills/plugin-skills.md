@@ -48,4 +48,5 @@ associated_specs: []
 
 ## 演进与风险
 
-- 是否把插件 `skills/` 从打包与安装中移除（改纯独立通道）尚无决定；该变更会影响：Omni 复制范围（属 omni-core 仓库的 `writeClaudePluginTree`）、english-improver hook 的 SKILL.md 读取路径、`package.json#files` 声明。待 ADR。
+- **仓库级治理文档与安装产物的边界**：`docs/`（架构树）与 `.spec/`（规格控制面）位于仓库根，三套分发机制（npm `files` 白名单、Omni 目录约定复制、Skills CLI 单 skill 目录复制）的复制起点均不包含它们，因此现状不泄漏。但该边界是结构性的隐式结果，无规格守护；是否将其契约化（安装产物只含运行资产）尚待负责人确认。
+- noesis 三个 Skill 的独立通道迁移**不**是当前决策；此前讨论中按误读方向给出过迁移推荐，已作废。
