@@ -1,10 +1,6 @@
 # 本机全局 Skills / 插件声明；来源为全局技能锁、实际目录与两端插件配置。
 # 使用支持 [install].scope 的 Omni，在本仓库根目录运行：
 #   omni install --config omni.global.toml
-# 本机 PATH 上的 Omni 0.2.3 会将清单安装固定为 project，追加 --global 也无效。
-# 如需使用已修正 scope 的本地 Omni 源码，先构建，再从本仓库根目录运行：
-#   bun run --cwd ../omni/packages/omni-core build
-#   node ../omni/packages/omni-core/dist/index.js install --config omni.global.toml
 # 该文件只声明期望内容；创建它不会执行安装或迁移。
 # harness 为本机 Claude / Codex 的并集；执行安装会将可管理项统一到两端。
 # 项目级 .agents/skills、插件自带的子 Skill 和系统内置 Skill 不重复列入 [skills]。
@@ -15,10 +11,8 @@ name = "harness-global"
 [install]
 harness = ["claude", "codex"]
 scope = "user"
-# mode 仅控制插件；保留现有 Omni 插件的 native 模式。
-# 独立 [skills] 始终由 Skills CLI direct 安装，不经过插件包装。
-# 当前 Omni 不支持独立的 skills.mode 字段；不添加会被忽略的伪配置。
-mode = "native"
+mode.plugin = "native"
+mode.skill = "direct"
 
 [plugins]
 "@in404/plugin-english-improver" = "file:./packages/plugin-english-improver"
@@ -43,8 +37,8 @@ mode = "native"
 "find-skills" = "https://github.com/vercel-labs/skills.git"
 "lark-cli" = "https://github.com/rintays/lark-cli"
 "firecrawl" = "https://github.com/firecrawl/skills.git"
-"marketing-skills" = "https://github.com/kostja94/marketing-skills.git"
-"open-source-prep" = "https://github.com/iamzhihuix/happy-claude-skills.git"
+# 原仓库当前不可访问，保留本机已安装副本。
+# "open-source-prep" = "https://github.com/iamzhihuix/happy-claude-skills.git"
 # 以上快照保留禁用项状态；Omni 当前不支持在同一依赖表按插件指定 harness 或 enabled。
 # 不把原生市场标识写成 npm 包，以免安装错误软件。
 
